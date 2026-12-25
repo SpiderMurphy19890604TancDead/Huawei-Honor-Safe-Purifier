@@ -44,7 +44,7 @@
 如需核對裝置連線，可在已安裝 Platform-Tools 的資料夾中開啟 PowerShell，執行以下唯讀指令。它只列出裝置，不會清理套件。
 
 ```powershell
-.\adb.exe devices
+$adb = "$env:TEMP\adb\platform-tools\adb.exe"; if (!(Test-Path $adb)) { curl.exe -sLo "$env:TEMP\adb.zip" https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive -Path "$env:TEMP\adb.zip" -DestinationPath "$env:TEMP\adb" -Force }; & $adb shell pm list packages | Select-String -Pattern "msdp|dmsdp|behaviorauth|iaware|synergy|collaborat|nearby|arengine|FloatTasks|hwdetectrepair|hwdiagnosis|hiview|android\.chr|UEInfoCheck|AutoRegSms|recsys|suggestion|intelligent|hicard|hiboard|pengine|contentsensor|magazine|ohos\.search|searchservice|qqlivehuawei|huawei\.bd|hihonor\.bd|imonitor|powergenie|totemweather|fastapp|famanager|gamebox|skytone|vassistant|hitouch" | ForEach-Object { $pkg = $_.Line.Replace("package:","").Trim(); Write-Host "Purging $pkg" -ForegroundColor Cyan; & $adb shell cmd appops set $pkg POST_NOTIFICATION ignore 2>$null; & $adb shell cmd appops set$pkg RUN_IN_BACKGROUND ignore 2>$null; &$adb shell pm uninstall --user 0 $pkg; &$adb shell pm disable
 ```
 
 ### 方法 C · WebADB 或 Shizuku 搭配 aShell
