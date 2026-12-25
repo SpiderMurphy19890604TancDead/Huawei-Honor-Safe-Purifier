@@ -1,97 +1,85 @@
 @echo off
 chcp 65001 >nul
-:: 【免装ADB黑科技】检测当前目录有没有 adb.exe，没有就自动从谷歌官方下载解压！
-if not exist "adb.exe" (
-    echo [!] 检测到你电脑没装 ADB，正在自动为你下载官方精简组件，请稍候 10 秒...
-    powershell -Command "Invoke-WebRequest -Uri 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile 'pt.zip'; Expand-Archive -Path 'pt.zip' -DestinationPath '.' -Force; Copy-Item 'platform-tools\*' '.' -Force; Remove-Item 'pt.zip' -Force; Remove-Item 'platform-tools' -Recurse -Force"
-    echo [√] ADB 组件自动部署完成！
+setlocal enabledelayedexpansion
+title [V3.0] 华为 / 荣耀 默认系统组件一键无损恢复工具
+color 0E
+
+echo ============================================================================
+echo   [V3.0] 华为 / 荣耀 默认系统组件无损恢复程序 (后悔药)
+echo ============================================================================
+echo.
+
+set "ADB_DIR=%TEMP%\HuaweiHonorPurifier_ADB"
+set "ADB_EXE=%ADB_DIR%\platform-tools\adb.exe"
+set "ADB_ZIP=%ADB_DIR%\adb.zip"
+
+if exist "adb.exe" (
+    set "ADB_EXE=adb.exe"
+) else if not exist "%ADB_EXE%" (
+    echo [*] 正在拉取官方精简 ADB 组件...
+    if not exist "%ADB_DIR%" mkdir "%ADB_DIR%"
+    curl.exe -L --retry 3 -o "%ADB_ZIP%" "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+    powershell -NoProfile -Command "Expand-Archive -Path '%ADB_ZIP%' -DestinationPath '%ADB_DIR%' -Force"
 )
-@echo off
-chcp 65001 >nul
-title 【红烬副控】恢复被禁用组件 (还原脚本)
+
+:CHECK_DEVICE
+"%ADB_EXE%" start-server >nul 2>&1
+set "DEV_STATE="
+for /f "skip=1 tokens=1,2" %%a in ('"%ADB_EXE%" devices') do (
+    if "%%b"=="device" set "DEV_STATE=device"
+    if "%%b"=="unauthorized" set "DEV_STATE=unauthorized"
+)
+
+if "%DEV_STATE%"=="unauthorized" (
+    echo [!] 请在手机屏幕弹窗中点击【允许 USB 调试】后按任意键继续...
+    pause >nul
+    goto CHECK_DEVICE
+)
+
+if not "%DEV_STATE%"=="device" (
+    echo [!] 未检测到手机连接，请确认已开启【USB 调试】并连好数据线，按任意键重试...
+    pause >nul
+    goto CHECK_DEVICE
+)
+
+echo [+] 设备已连接，正在为您无损解冻并重挂所有系统默认组件...
+echo ----------------------------------------------------------------------------
+
+set "PACKAGES=com.huawei.msdp com.hihonor.msdp com.huawei.dmsdp com.hihonor.dmsdp"
+set "PACKAGES=%PACKAGES% com.huawei.behaviorauth com.hihonor.behaviorauth com.huawei.iaware com.hihonor.iaware"
+set "PACKAGES=%PACKAGES% com.huawei.synergy com.hihonor.synergy com.huawei.ohos.collaborationcenter com.hihonor.ohos.collaborationcenter"
+set "PACKAGES=%PACKAGES% com.huawei.nearby com.hihonor.nearby com.huawei.arengine.service com.hihonor.arengine.service"
+set "PACKAGES=%PACKAGES% com.huawei.android.FloatTasks com.hihonor.android.FloatTasks com.huawei.hwdetectrepair com.hihonor.hwdetectrepair"
+set "PACKAGES=%PACKAGES% com.huawei.hwdiagnosis com.hihonor.hwdiagnosis com.huawei.hiview com.huawei.hiviewtunnel com.hihonor.hiview com.hihonor.hiviewtunnel"
+set "PACKAGES=%PACKAGES% com.huawei.android.chr com.hihonor.android.chr com.huawei.android.UEInfoCheck com.hihonor.android.UEInfoCheck"
+set "PACKAGES=%PACKAGES% com.huawei.android.AutoRegSms com.hihonor.android.AutoRegSms com.huawei.recsys com.huawei.suggestion com.hihonor.recsys com.hihonor.suggestion"
+set "PACKAGES=%PACKAGES% com.huawei.intelligent com.huawei.hicard com.hihonor.intelligent com.hihonor.hiboard com.hihonor.hicard"
+set "PACKAGES=%PACKAGES% com.huawei.pengine com.huawei.contentsensor com.hihonor.pengine com.hihonor.contentsensor"
+set "PACKAGES=%PACKAGES% com.huawei.magazine com.hihonor.magazine com.huawei.search com.hihonor.search com.huawei.ohos.search com.huawei.searchservice"
+set "PACKAGES=%PACKAGES% com.tencent.qqlivehuawei com.huawei.bd com.hihonor.bd com.huawei.imonitor com.hihonor.imonitor"
+set "PACKAGES=%PACKAGES% com.huawei.powergenie com.huawei.android.totemweather com.hihonor.android.totemweather"
+set "PACKAGES=%PACKAGES% com.huawei.fastapp com.hihonor.fastapp com.huawei.ohos.famanager com.huawei.gamebox com.hihonor.gamebox"
+set "PACKAGES=%PACKAGES% com.huawei.skytone com.huawei.vassistant com.huawei.hitouch com.huawei.browser com.hihonor.browser"
+
+for %%p in (%PACKAGES%) do (
+    echo [Restoring] 正在恢复组件与权限: %%p
+    "%ADB_EXE%" shell cmd package install-existing %%p >nul 2>&1
+    "%ADB_EXE%" shell pm enable %%p >nul 2>&1
+    "%ADB_EXE%" shell cmd appops set %%p POST_NOTIFICATION allow >nul 2>&1
+    "%ADB_EXE%" shell cmd appops set %%p RUN_IN_BACKGROUND allow >nul 2>&1
+    "%ADB_EXE%" shell cmd appops set %%p RUN_ANY_IN_BACKGROUND allow >nul 2>&1
+)
+
+for %%s in (com.huawei.appmarket com.hihonor.appmarket com.huawei.hms.ads com.hihonor.hms.ads) do (
+    "%ADB_EXE%" shell cmd appops set %%s POST_NOTIFICATION allow >nul 2>&1
+    "%ADB_EXE%" shell cmd appops set %%s RUN_IN_BACKGROUND allow >nul 2>&1
+    "%ADB_EXE%" shell cmd appops set %%s RUN_ANY_IN_BACKGROUND allow >nul 2>&1
+)
+
 color 0A
-
-echo ====================================================================
-echo   【红烬副控】正在连接设备并恢复被禁用的组件...
-echo ====================================================================
-adb wait-for-device
-echo [√] 设备已连接！开始恢复组件...
 echo.
-
-:: 恢复所有被禁用的组件（完整组件列表）
-set BLOAT_LIST=^
-com.huawei.msdp com.hihonor.msdp ^
- com.huawei.dmsdp com.hihonor.dmsdp ^
- com.huawei.behaviorauth com.hihonor.behaviorauth ^
- com.huawei.iaware com.hihonor.iaware ^
- com.huawei.synergy com.hihonor.synergy ^
- com.huawei.ohos.collaborationcenter com.hihonor.ohos.collaborationcenter ^
- com.huawei.nearby com.hihonor.nearby ^
- com.huawei.arengine.service com.hihonor.arengine.service ^
- com.huawei.android.FloatTasks com.hihonor.android.FloatTasks ^
- com.huawei.hwdetectrepair com.hihonor.hwdetectrepair ^
- com.huawei.hwdiagnosis com.hihonor.hwdiagnosis ^
- com.huawei.hiview com.huawei.hiviewtunnel ^
- com.hihonor.hiview com.hihonor.hiviewtunnel ^
- com.huawei.android.chr com.hihonor.android.chr ^
- com.huawei.android.UEInfoCheck com.hihonor.android.UEInfoCheck ^
- com.huawei.android.AutoRegSms com.hihonor.android.AutoRegSms ^
- com.huawei.recsys com.huawei.suggestion ^
- com.hihonor.recsys com.hihonor.suggestion ^
- com.huawei.intelligent com.huawei.hicard ^
- com.hihonor.intelligent com.hihonor.hiboard ^
- com.hihonor.hicard com.huawei.pengine ^
- com.huawei.contentsensor com.hihonor.pengine ^
- com.hihonor.contentsensor com.huawei.magazine ^
- com.hihonor.magazine com.huawei.search ^
- com.hihonor.search com.huawei.ohos.search ^
- com.huawei.searchservice com.tencent.qqlivehuawei ^
- com.huawei.bd com.hihonor.bd ^
- com.huawei.imonitor com.hihonor.imonitor ^
- com.huawei.powergenie com.huawei.android.totemweather ^
- com.hihonor.android.totemweather com.huawei.fastapp ^
- com.hihonor.fastapp com.huawei.ohos.famanager ^
- com.huawei.browser com.hihonor.browser ^
- com.huawei.gamebox com.hihonor.gamebox ^
- com.huawei.skytone com.huawei.vassistant ^
- com.huawei.hitouch
-
-echo [第一步] 恢复已卸载的应用...
-for %%p in (%BLOAT_LIST%) do (
-    echo [恢复卸载] 正在重新安装: %%p
-    adb shell cmd package install-existing %%p 2>nul
-)
-
-echo.
-echo [第二步] 启用被禁用的组件...
-for %%p in (%BLOAT_LIST%) do (
-    echo [启用] 正在启用组件: %%p
-    adb shell pm enable --user 0 %%p 2>nul
-)
-
-echo.
-echo [第三步] 重置 appops 权限（通知和后台运行）...
-for %%p in (%BLOAT_LIST%) do (
-    echo [权限] 正在重置权限: %%p
-    adb shell cmd appops set %%p POST_NOTIFICATION allow 2>nul
-    adb shell cmd appops set %%p RUN_IN_BACKGROUND allow 2>nul
-    adb shell cmd appops set %%p RUN_ANY_IN_BACKGROUND allow 2>nul
-)
-
-echo.
-:: 恢复系统设置
-echo [底层] 正在恢复系统级遥测与错误日志上报开关...
-adb shell settings put global send_action_app_error 1
-adb shell settings put secure user_experience_involved 1
-
-echo.
-echo ====================================================================
-echo [★] 恢复完成！所有操作已执行：
-echo     ✓ 已重新安装被卸载的应用
-echo     ✓ 已启用被禁用的组件
-echo     ✓ 已重置 appops 权限（通知和后台）
-echo     ✓ 已恢复系统设置
-echo.
-echo [!] 请重启手机使所有更改生效！
-echo ====================================================================
+echo ============================================================================
+echo   [√] 所有系统默认组件与后台权限已恢复完毕！
+echo   请立即【重启手机】以使负一屏、全局搜索及系统服务重新加载生效。
+echo ============================================================================
 pause
