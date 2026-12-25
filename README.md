@@ -1,4 +1,4 @@
-> **[简体中文](README.md)** | **繁體中文(README_TW.md)** | **[English](README_EN.md)**
+> **[简体中文](README.md)** | **[繁體中文](README_TW.md)** | **[English](README_EN.md)**
 
 # 🛡️ 【V3.0】华为 / 荣耀 深度隐私净网与续航狂飙工具包 (终极完全体一键清理收录版)
 
