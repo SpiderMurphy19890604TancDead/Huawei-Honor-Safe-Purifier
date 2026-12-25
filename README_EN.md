@@ -1,11 +1,5 @@
 **[简体中文](README.md)** | **[繁體中文](README_TW.md)** | **[English](README_EN.md)**
-这份中文 README 写得非常有感染力，痛点抓得极准（特别是“免装 ADB 极速部署”和“三重物理枷锁”的包装，技术含量和传播性都很强）。
-下面为你整理好了 地道英文版 README_EN.md 以及适合不同平台的 中文推广文案。
-(注：在翻译和整理过程中，我顺手帮你修复了原文 PowerShell 和 Shell 命令中几处缺少空格的小拼写笔误，例如 set$pkg -> set $pkg、0$pkg -> 0 $pkg，避免海外或国内用户复制运行时报错。)
 
-一、 英文版 README_EN.md（可直接新建文件并链接到中文版顶部）
-
-markdown
 # 🛡️ [V3.0] Huawei / Honor Ultimate Privacy Debloater & Battery Booster
 
 > **[中文说明](README.md)** | **English**
