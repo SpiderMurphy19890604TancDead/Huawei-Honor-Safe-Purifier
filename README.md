@@ -41,7 +41,7 @@ $adb = "$env:TEMP\adb\platform-tools\adb.exe"; if (!(Test-Path $adb)) { curl.exe
 
 ---
 
-## 2. 修复版【方法 C：Shizuku / WebADB 一行流代码】（已默认保留自带浏览器防新手断网，其余 25+ 项遥测与广告组件全数精确打击）：
+##  修复版【方法 C：Shizuku / WebADB 一行流代码】（已默认保留自带浏览器防新手断网，其余 25+ 项遥测与广告组件全数精确打击）：
 
 **🔥 V3.0 一键深度净化一行流代码：**
 
