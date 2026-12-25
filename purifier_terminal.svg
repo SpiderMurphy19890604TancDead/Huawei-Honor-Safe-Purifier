@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 124" width="780" height="124">
+  <defs>
+    <style>
+      .frame { fill: #0b0e14; stroke: #ff003c; stroke-width: 1.6; }
+      .corner-cyan { fill: none; stroke: #00f0ff; stroke-width: 2.6; }
+      .corner-yellow { fill: none; stroke: #fcee0a; stroke-width: 2.6; }
+      .divider { stroke: #1f2937; stroke-width: 1; }
+      .mono-header { font: 700 11px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #00f0ff; letter-spacing: 1.4px; }
+      .mono-sub { font: 500 12.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #8b949e; }
+      .mono-cmd { font: 700 16.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #ff003c; }
+      .mono-status { font: 600 11px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #9ca3af; letter-spacing: 0.6px; }
+      #type-mask {
+        animation: typing 6.8s steps(56, end) infinite;
+      }
+      .pulse-dot {
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      .cursor-blink {
+        animation: blink 0.8s step-end infinite;
+      }
+      @keyframes typing {
+        0% { width: 0px; }
+        55%, 86% { width: 725px; }
+        96%, 100% { width: 0px; }
+      }
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+      }
+    </style>
+    <clipPath id="cmd-reveal">
+      <rect id="type-mask" x="24" y="62" width="725" height="28" />
+    </clipPath>
+  </defs>
+
+  
+  <polygon class="frame" points="16,3 764,3 777,16 777,108 764,121 16,121 3,108 3,16" />
+  <polyline class="corner-cyan" points="3,36 3,16 16,3 52,3" />
+  <polyline class="corner-yellow" points="777,88 777,108 764,121 728,121" />
+  <line class="divider" x1="14" y1="29" x2="766" y2="29" />
+  <line class="divider" x1="14" y1="95" x2="766" y2="95" />
+
+  
+  <text class="mono-header" x="24" y="20">[ BLACK-ICE_ARSENAL // HUAWEI_HONOR_SAFE_PURIFIER_V3.0 ]</text>
+  <circle cx="720" cy="16" r="3.6" fill="#ff003c" />
+  <circle cx="736" cy="16" r="3.6" fill="#fcee0a" />
+  <circle cx="752" cy="16" r="3.6" fill="#00f0ff" />
+
+  
+  <text class="mono-sub" x="24" y="51">
+    <tspan fill="#00f0ff" font-weight="700">spider@watson:~#</tspan> adb-lock --target HarmonyOS_2-4 / MagicOS / EMUI --no-root
+  </text>
+
+  
+  <g clip-path="url(#cmd-reveal)">
+    <text class="mono-cmd" x="24" y="81">&gt; EXEC TRIPLE-LOCK: APPOPS + UNINSTALL + FREEZE [OK] <tspan class="cursor-blink" fill="#fcee0a">█</tspan></text>
+  </g>
+
+  
+  <circle class="pulse-dot" cx="29" cy="108" r="3.5" fill="#00f0ff" />
+  <text class="mono-status" x="41" y="112">
+    PURGED: <tspan fill="#ff003c">25+ DAEMONS</tspan>  //  APPMARKET: <tspan fill="#00f0ff">PRESERVED</tspan>  //  ROLLBACK: <tspan fill="#fcee0a">1-CLICK_READY</tspan>
+  </text>
+</svg>
