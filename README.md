@@ -79,8 +79,6 @@ for p in com.huawei.msdp com.hihonor.msdp com.huawei.dmsdp com.hihonor.dmsdp com
 | `com.huawei.fastapp` / `ohos.famanager` | **快应用中心与卡片管理器**（防网页劫持自动秒开流氓快应用） |
 | `com.huawei.powergenie` | **省电精灵**（解除后台误杀与温控锁帧，满血释放性能） |
 
-</ElicitationsGroup>
-
 ---
 
 ## ❓ 常见问题解答 (FAQ)
