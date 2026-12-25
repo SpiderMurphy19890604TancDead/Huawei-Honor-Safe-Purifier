@@ -101,7 +101,7 @@ com.huawei.powergenie
 	PowerGenie (Removes aggressive background killing and thermal frame-rate throttling)
 
 ```
-❓ Frequently Asked Questions (FAQ)
+**❓ Frequently Asked Questions (FAQ)**
 
 
 1. Will this break banking apps, mobile payments, or biometric authentication?
