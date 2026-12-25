@@ -1,4 +1,9 @@
 **[简体中文](README.md)** | **[繁體中文](README_TW.md)** | **[English](README_EN.md)**
+<div align="center">
+  <a href="https://github.com/SpiderMurphy20771001">
+    <img src="./purifier_terminal.svg" alt="Safe Purifier V3.0 Black-Ice Terminal" width="100%" />
+  </a>
+</div>
 
 # 🛡️ 華為 / 榮耀隱私淨化與續航管理工具包 V3.0
 
