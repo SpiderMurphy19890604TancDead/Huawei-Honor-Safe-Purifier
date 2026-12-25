@@ -99,3 +99,34 @@ com.huawei.powergenie
 
 
 ---
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+### 1. Will this break banking apps, mobile payments, or biometric authentication?
+**No.** This toolkit only targets built-in telemetry daemons, ad engines, and bloatware services. It **does not touch** Google Mobile Services (GMS), core HMS authentication/payment modules, secure keyboards, or fingerprint/face unlock components. Banking apps, Google Pay, and daily apps will continue to work normally.
+
+### 2. Will I still receive push notifications from messaging apps (WhatsApp, Telegram, WeChat, etc.)?
+**Yes.** System-level push infrastructure (HMS Push) remains intact. If you notice delayed notifications on a specific app, go to **Settings -> Apps & services -> App launch**, switch that app to **Manage manually**, and enable **Auto-launch** and **Run in background**.
+
+### 3. What visible features will be disabled after running the script?
+Features dependent on the removed background daemons will stop working as expected:
+* **Huawei Assistant / Today (Minus-One Screen)** on the far left of the home screen will be blank or disabled;
+* **Pull-down Global Search** on the home screen will be disabled;
+* **Magazine Unlock** (auto-updating lockscreen wallpapers/ads) will stop refreshing;
+* **Quick App auto-redirects** from mobile browsers will be blocked;
+* **Multi-Screen Collaboration** and **Celia Voice Assistant** will be unavailable.
+
+### 4. Does this affect official OTA system updates?
+* **OTA Safe:** Because all commands run in user space (`--user 0`) via official ADB interfaces without modifying the `/system` partition, you can still receive and install official OTA updates normally.
+* **Post-Update Tip:** Major OS updates may re-enable some system packages. Simply run the script again after a major update if needed.
+
+### 5. What if I want a specific built-in feature (like Voice Assistant or Multi-Screen Collaboration) back?
+Run **`2_一键恢复默认组件.bat`** and reboot your device to restore all packages to their factory state within seconds. If you only want to keep specific features, remove their package names from the script (e.g., `vassistant` for Voice Assistant or `synergy` for Multi-Screen Collaboration) before running it.
+
+### 6. Why does the script say "device not found" or close immediately?
+Please check the following:
+1. Make sure your USB cable supports **data transfer** (some charging-only cables lack data wires);
+2. Ensure both **USB debugging** and **Allow ADB debugging in charge only mode** are enabled in **Developer options**;
+3. Unlock your phone screen and tap **Allow** on the *"Allow USB debugging?"* RSA authorization prompt.
