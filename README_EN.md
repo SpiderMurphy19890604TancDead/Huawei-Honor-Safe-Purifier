@@ -34,8 +34,9 @@ Designed specifically for **Huawei (HarmonyOS / EMUI)** and **Honor (MagicOS / M
    * Extract the release archive and double-click **`1_一键隐私净化_安全版.bat`**.
    * Check **"Always allow from this computer"** on your phone prompt and tap **OK**. Wait ~10 seconds until completion, then unplug and turn off USB debugging.
 
----
+```
 
+---
 ## 💻 Method B: Windows PowerShell Native One-Liner (No Script Needed)
 
 Connect your phone via USB, press `Win + X` to open **Terminal (PowerShell)**, and paste the entire command below:
@@ -43,7 +44,9 @@ Connect your phone via USB, press `Win + X` to open **Terminal (PowerShell)**, a
 ```powershell
 \$adb = "\(env:TEMP\adb\platform-tools\adb.exe"; if (!(Test-Path \)adb)) { curl.exe -sLo "\(env:TEMP\adb.zip" https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive -Path "\)env:TEMP\adb.zip" -DestinationPath "\(env:TEMP\adb" -Force }; & \)adb shell pm list packages | Select-String -Pattern "msdp|dmsdp|behaviorauth|iaware|synergy|collaborat|nearby|arengine|FloatTasks|hwdetectrepair|hwdiagnosis|hiview|android\.chr|UEInfoCheck|AutoRegSms|recsys|suggestion|intelligent|hicard|hiboard|pengine|contentsensor|magazine|ohos\.search|searchservice|qqlivehuawei|huawei\.bd|hihonor\.bd|imonitor|powergenie|totemweather|fastapp|famanager|gamebox|skytone|vassistant|hitouch" | ForEach-Object { \$pkg = \(_.Line.Replace("package:","").Trim(); Write-Host "Purging \)pkg" -ForegroundColor Cyan; & adb shell cmd appops set pkg POST_NOTIFICATION ignore 2>\(null; &\)adb shell cmd appops set \(pkg RUN_IN_BACKGROUND ignore 2>\)null; & adb shell pm uninstall --user 0 pkg; & adb shell pm disable-user --user 0 pkg }; & \(adb shell settings put global send_action_app_error 0; &\)adb shell settings put secure user_experience_involved 0
 Use code with caution.
+```
 
+---
 📱 Method C: Wireless / On-Device via Shizuku or WebADB
 
 If you prefer using WebADB (ya-webadb.com -> Interactive Shell) in a browser, or Shizuku + aShell directly on your phone, run this one-liner:
